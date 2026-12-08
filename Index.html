@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Online Word & Character Counter</title>
+  <meta name="description" content="Count words, characters, and sentences instantly with this free online word counter tool.">
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 30px auto; padding: 15px; background: #f4f6f9; color: #222; }
+    h1 { text-align: center; color: #1a73e8; }
+    textarea { width: 100%; height: 220px; padding: 12px; font-size: 16px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; }
+    .stats { display: flex; justify-content: space-around; margin-top: 20px; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .box { text-align: center; }
+    .box span { display: block; font-size: 26px; font-weight: bold; color: #1a73e8; }
+    button { margin-top: 15px; padding: 10px 20px; font-size: 15px; background: #e53935; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Online Word Counter</h1>
+  <textarea id="text" placeholder="Apna text yahan paste ya type karein..."></textarea>
+  <div class="stats">
+    <div class="box"><span id="words">0</span>Words</div>
+    <div class="box"><span id="chars">0</span>Characters</div>
+    <div class="box"><span id="sentences">0</span>Sentences</div>
+  </div>
+  <button onclick="clearText()">Clear Text</button>
+
+  <script>
+    const text = document.getElementById('text');
+    text.addEventListener('input', () => {
+      const val = text.value.trim();
+      document.getElementById('chars').innerText = text.value.length;
+      document.getElementById('words').innerText = val ? val.split(/\s+/).length : 0;
+      document.getElementById('sentences').innerText = val ? val.split(/[.!?]+/).filter(Boolean).length : 0;
+    });
+    function clearText() {
+      text.value = '';
+      document.getElementById('chars').innerText = 0;
+      document.getElementById('words').innerText = 0;
+      document.getElementById('sentences').innerText = 0;
+    }
+  </script>
+</body>
+</html>
